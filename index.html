@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moreno Diesel | Servicios Integrales en Mecánica Diésel & Rescate 24/7</title>
+    <meta name="description" content="Moreno Diesel: Auxilio vial 24/7, rescate carretero, diagnóstico ECM, motores diésel, sistemas SCR/DPF y frenos neumáticos en todo el Estado de México. Fundado por Víctor Moreno Franco.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Oswald (títulos), Barlow Condensed (subtítulos/nav/etiquetas) e Inter (cuerpo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        amberDiesel: '#F5B400',
+                        amberGlow: '#FFCA28',
+                        carbonDark: '#1C1F22',
+                        deepBlack: '#0F1113',
+                        steelMetal: '#7A8288',
+                        chromeWhite: '#F2F4F7',
+                    },
+                    fontFamily: {
+                        oswald: ['Oswald', 'sans-serif'],
+                        barlow: ['Barlow Condensed', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Textura sutil de fibra de carbono oscura */
+        .bg-carbon {
+            background-color: #0F1113;
+            background-image:
+                linear-gradient(45deg, #16191c 25%, transparent 25%),
+                linear-gradient(-45deg, #16191c 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #16191c 75%),
+                linear-gradient(-45deg, transparent 75%, #16191c 75%);
+            background-size: 16px 16px;
+            background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+        }
+
+        /* Franjas de advertencia industrial ámbar/negro */
+        .hazard-stripe {
+            background: repeating-linear-gradient(
+                -45deg,
+                #F5B400,
+                #F5B400 12px,
+                #141619 12px,
+                #141619 24px
+            );
+        }
+
+        /* Placa metálica biselada con tornillos decorativos en las esquinas */
+        .metal-card {
+            position: relative;
+            background: linear-gradient(145deg, #22262a 0%, #15181b 100%);
+            border: 1px solid #3a4149;
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .metal-card:hover {
+            border-color: rgba(245, 180, 0, 0.65);
+            box-shadow: 0 14px 36px -8px rgba(245, 180, 0, 0.16), inset 0 1px 0 rgba(245, 180, 0, 0.25);
+        }
+
+        .metal-bolt {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, #b7bec4, #3d4349 70%);
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.4), 0 1px 2px rgba(0,0,0,0.9);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .amber-border-glow {
+            box-shadow: 0 0 24px rgba(245, 180, 0, 0.22);
+        }
+
+        /* Botón principal industrial ámbar */
+        .btn-amber {
+            background: linear-gradient(180deg, #FFCA28 0%, #F5B400 100%);
+            color: #0F1113;
+            box-shadow: 0 4px 16px rgba(245, 180, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        }
+
+        .btn-amber:hover {
+            background: linear-gradient(180deg, #ffd452 0%, #f5b400 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 22px rgba(245, 180, 0, 0.5);
+        }
+
+        /* Transición suave para el menú hamburguesa */
+        #mobile-menu {
+            transition: max-height 0.32s ease, opacity 0.28s ease;
+        }
+        #mobile-menu.closed {
+            max-height: 0;
+            opacity: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 85vh;
+            opacity: 1;
+            pointer-events: auto;
+            overflow-y: auto;
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0F1113; }
+        ::-webkit-scrollbar-thumb { background: #3a4149; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #F5B400; }
+    </style>
+</head>
+<body class="bg-carbon text-chromeWhite font-inter antialiased selection:bg-amberDiesel selection:text-deepBlack overflow-x-hidden">
+
+    <!-- 1. BARRA SUPERIOR DE ALERTA 24/7 -->
+    <div class="bg-deepBlack border-b border-amberDiesel/40 relative z-50">
+        <div class="hazard-stripe h-1 w-full"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm font-barlow tracking-wider uppercase">
+            <div class="flex items-center gap-2 text-amberDiesel font-bold">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amberDiesel opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amberDiesel"></span>
+                </span>
+                <span>RESCATE CARRETERO 24/7 • TODO EL ESTADO DE MÉXICO</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-chromeWhite/90">
+                <a href="https://wa.me/525634440560?text=Hola%20Moreno%20Diesel%20(Business),%20solicito%20informaci%C3%B3n." target="_blank" rel="noopener" class="hover:text-green-400 transition flex items-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-green-400"></i> Business: <strong>+52 56 3444 0560</strong>
+                </a>
+                <a href="tel:+525587077746" class="hover:text-amberDiesel transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-phone text-amberDiesel"></i> 24/7: <strong>+52 55 8707 7746</strong>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. NAVBAR FIJO CON LOGOTIPO 7785.png Y MENÚ HAMBURGUESA CORREGIDO -->
+    <header class="sticky top-0 z-40 bg-carbonDark/95 backdrop-blur-md border-b border-white/10 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo principal (7785.png) -->
+                <a href="#inicio" class="flex items-center gap-3 group flex-shrink-0">
+                    <img src="7785.png"
+                         onerror="this.onerror=null;this.src='https://placehold.co/96x96/0F1113/F5B400?text=MD';"
+                         alt="Logotipo Moreno Diesel"
+                         class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-amberDiesel shadow-md group-hover:scale-105 transition bg-deepBlack">
+                    <div class="leading-none">
+                        <span class="font-oswald text-xl sm:text-2xl font-bold tracking-tight text-chromeWhite block">
+                            MORENO <span class="text-amberDiesel">DIESEL</span>
+                        </span>
+                        <span class="font-barlow text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-steelMetal font-semibold block">
+                            Servicios Especializados 24/7
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Navegación Escritorio -->
+                <nav class="hidden xl:flex items-center gap-5 font-barlow uppercase font-semibold tracking-wider text-base">
+                    <a href="#inicio" class="text-chromeWhite hover:text-amberDiesel transition">Inicio</a>
+                    <a href="#promocion" class="text-amberDiesel hover:text-amberGlow transition flex items-center gap-1">
+                        <i class="fa-solid fa-fire text-xs"></i> Promo $3,000
+                    </a>
+                    <a href="#servicios" class="text-chromeWhite hover:text-amberDiesel transition">Servicios</a>
+                    <a href="#historia-galeria" class="text-chromeWhite hover:text-amberDiesel transition">Nosotros / Galería y Reseñas</a>
+                    <a href="#cotizador" class="text-chromeWhite hover:text-amberDiesel transition">Cotizador</a>
+                    <a href="#flotillas" class="text-chromeWhite hover:text-amberDiesel transition">Flotillas</a>
+                    <a href="#contacto" class="text-chromeWhite hover:text-amberDiesel transition">Contacto</a>
+                </nav>
+
+                <!-- Botones CTA Escritorio -->
+                <div class="hidden sm:flex items-center gap-2.5">
+                    <a href="https://wa.me/525634440560?text=Hola%20Moreno%20Diesel,%20quisiera%20cotizar%20un%20servicio." target="_blank" rel="noopener"
+                       class="px-3.5 py-2 rounded-lg bg-green-600/20 border border-green-500/40 text-green-300 hover:bg-green-600 hover:text-white font-barlow font-bold uppercase tracking-wider text-sm transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>56 3444 0560</span>
+                    </a>
+                    <a href="tel:+525587077746"
+                       class="btn-amber px-4 py-2 rounded-lg font-oswald font-bold uppercase tracking-wider text-sm transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <span>55 8707 7746</span>
+                    </a>
+                </div>
+
+                <!-- Botón Menú Hamburguesa Móvil -->
+                <button type="button"
+                        id="mobile-menu-btn"
+                        aria-label="Abrir menú de navegación"
+                        aria-expanded="false"
+                        aria-controls="mobile-menu"
+                        class="xl:hidden p-3 rounded-lg bg-deepBlack border-2 border-amberDiesel/60 text-amberDiesel hover:bg-amberDiesel hover:text-deepBlack transition focus:outline-none focus:ring-2 focus:ring-amberDiesel">
+                    <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Panel Deslizante Menú Móvil -->
+        <div id="mobile-menu" class="closed xl:hidden bg-deepBlack border-t border-white/10 shadow-2xl">
+            <div class="px-4 pt-3 pb-6 space-y-2">
+                <a href="#inicio" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Inicio</a>
+                <a href="#promocion" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg text-amberDiesel bg-amberDiesel/10 border border-amberDiesel/30 transition">
+                    <i class="fa-solid fa-fire mr-2"></i>Promoción Preventivo $3,000 MXN
+                </a>
+                <a href="#servicios" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Nuestros Servicios (5)</a>
+                <a href="#historia-galeria" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Nosotros / Galería y Reseñas</a>
+                <a href="#cotizador" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Cotizador Express</a>
+                <a href="#flotillas" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Flotillas Empresariales</a>
+                <a href="#contacto" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Contacto y Redes</a>
+
+                <div class="pt-4 mt-2 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <a href="https://wa.me/525634440560?text=Hola%20Moreno%20Diesel,%20solicito%20informaci%C3%B3n." target="_blank" rel="noopener"
+                       class="w-full py-3 rounded-lg bg-green-600 text-white font-oswald uppercase tracking-wider text-center flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> Business: +52 56 3444 0560
+                    </a>
+                    <a href="tel:+525587077746"
+                       class="w-full btn-amber py-3 rounded-lg font-oswald uppercase tracking-wider text-center flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone"></i> Rescate 24/7: +52 55 8707 7746
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. HERO SECTION -->
+    <section id="inicio" class="relative overflow-hidden py-14 sm:py-20 lg:py-24 border-b border-white/10">
+        <!-- Destellos industriales ámbar -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-96 h-96 bg-amberDiesel/15 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-0 right-0 w-[30rem] h-[30rem] bg-amberDiesel/10 rounded-full blur-[140px]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Columna Izquierda -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amberDiesel/10 border border-amberDiesel/40 text-amberDiesel font-barlow uppercase font-bold tracking-widest text-sm mb-5">
+                        <i class="fa-solid fa-bolt"></i> Atención a Particulares y Flotillas • Facturamos (CFDI)
+                    </div>
+
+                    <h1 class="font-oswald text-5xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-none text-chromeWhite mb-3">
+                        MORENO <span class="text-amberDiesel drop-shadow-[0_0_25px_rgba(245,180,0,0.35)]">DIESEL</span>
+                    </h1>
+                    <p class="font-barlow text-lg sm:text-xl text-chromeWhite/90 font-semibold uppercase tracking-wider mb-4">
+                        Servicios Integrales en Mecánica Diésel &amp; Diagnóstico Electrónico
+                    </p>
+
+                    <p class="font-oswald text-xl sm:text-2xl text-amberDiesel uppercase tracking-wide mb-2">
+                        “Minimizamos el tiempo muerto de tus unidades”
+                    </p>
+                    <p class="font-barlow text-base sm:text-lg text-steelMetal font-semibold uppercase tracking-wider mb-6">
+                        Soluciones diésel, confianza en cada kilómetro.
+                    </p>
+
+                    <p class="text-chromeWhite/85 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+                        Servicio móvil, a domicilio y de <strong class="text-white">rescate carretero 24/7</strong> en <strong class="text-amberDiesel">todo el Estado de México</strong>. Diagnóstico electrónico por escáner (<strong class="text-white">ECM</strong>), mantenimiento de motores, sistemas <strong class="text-white">SCR/Urea/DPF</strong> y frenos neumáticos.
+                    </p>
+
+                    <!-- Botones CTA -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-6">
+                        <a href="https://wa.me/525587077746?text=URGENTE%20-%20Hola%20Moreno%20Diesel,%20solicito%20auxilio%20vial%20inmediato%2024/7." target="_blank" rel="noopener"
+                           class="w-full sm:w-auto btn-amber px-7 py-4 rounded-xl font-oswald text-lg font-bold uppercase tracking-wider transition flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-truck-pickup text-xl"></i>
+                            <span>Auxilio Inmediato 24/7</span>
+                        </a>
+                        <a href="#historia-galeria"
+                           class="w-full sm:w-auto px-7 py-4 rounded-xl bg-carbonDark border-2 border-steelMetal/60 hover:border-amberDiesel text-chromeWhite hover:text-amberDiesel font-oswald text-lg font-bold uppercase tracking-wider transition flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-images text-xl"></i>
+                            <span>Fotos, Reseñas e Historia</span>
+                        </a>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-sm font-barlow uppercase tracking-wider text-steelMetal">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-clock text-amberDiesel"></i> 24 Horas / 365 Días</span>
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-amberDiesel"></i> Todo el Estado de México</span>
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-file-invoice text-amberDiesel"></i> Facturación CFDI</span>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Logotipo 7785.png + Placa Metálica de Víctor Moreno Franco -->
+                <div class="lg:col-span-5">
+                    <div class="metal-card rounded-2xl overflow-hidden amber-border-glow">
+                        <span class="metal-bolt top-3 left-3"></span>
+                        <span class="metal-bolt top-3 right-3"></span>
+                        <span class="metal-bolt bottom-3 left-3"></span>
+                        <span class="metal-bolt bottom-3 right-3"></span>
+                        <div class="hazard-stripe h-2 w-full"></div>
+
+                        <div class="p-6 sm:p-7">
+                            <!-- Logo 7785.png protagonista -->
+                            <div class="flex justify-center mb-5">
+                                <img src="7785.png"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/240x240/0F1113/F5B400?text=MORENO+DIESEL';"
+                                     alt="Logotipo Oficial Moreno Diesel Servicios Especializados"
+                                     class="w-44 h-44 sm:w-52 sm:h-52 object-contain rounded-2xl border border-amberDiesel/40 bg-deepBlack p-2 shadow-2xl">
+                            </div>
+
+                            <!-- Placa Fundador / Líder -->
+                            <div class="bg-deepBlack/90 border border-amberDiesel/45 rounded-xl p-4 mb-5 text-center">
+                                <span class="inline-block px-3 py-0.5 rounded bg-amberDiesel/15 border border-amberDiesel/40 text-amberDiesel font-barlow text-xs font-bold uppercase tracking-widest mb-1.5">
+                                    Fundador • Técnico Especialista
+                                </span>
+                                <h2 class="font-oswald text-2xl sm:text-3xl font-bold uppercase text-chromeWhite leading-tight">
+                 <!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moreno Diesel | Servicios Integrales en Mecánica Diésel & Rescate 24/7</title>
+    <meta name="description" content="Moreno Diesel: Auxilio vial 24/7, rescate carretero, diagnóstico ECM, motores diésel, sistemas SCR/DPF y frenos neumáticos en todo el Estado de México. Fundado por Víctor Moreno Franco.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Oswald (títulos), Barlow Condensed (subtítulos/nav/etiquetas) e Inter (cuerpo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        amberDiesel: '#F5B400',
+                        amberGlow: '#FFCA28',
+                        carbonDark: '#1C1F22',
+                        deepBlack: '#0F1113',
+                        steelMetal: '#7A8288',
+                        chromeWhite: '#F2F4F7',
+                    },
+                    fontFamily: {
+                        oswald: ['Oswald', 'sans-serif'],
+                        barlow: ['Barlow Condensed', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Textura sutil de fibra de carbono oscura */
+        .bg-carbon {
+            background-color: #0F1113;
+            background-image:
+                linear-gradient(45deg, #16191c 25%, transparent 25%),
+                linear-gradient(-45deg, #16191c 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #16191c 75%),
+                linear-gradient(-45deg, transparent 75%, #16191c 75%);
+            background-size: 16px 16px;
+            background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+        }
+
+        /* Franjas de advertencia industrial ámbar/negro */
+        .hazard-stripe {
+            background: repeating-linear-gradient(
+                -45deg,
+                #F5B400,
+                #F5B400 12px,
+                #141619 12px,
+                #141619 24px
+            );
+        }
+
+        /* Placa metálica biselada con tornillos decorativos en las esquinas */
+        .metal-card {
+            position: relative;
+            background: linear-gradient(145deg, #22262a 0%, #15181b 100%);
+            border: 1px solid #3a4149;
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .metal-card:hover {
+            border-color: rgba(245, 180, 0, 0.65);
+            box-shadow: 0 14px 36px -8px rgba(245, 180, 0, 0.16), inset 0 1px 0 rgba(245, 180, 0, 0.25);
+        }
+
+        .metal-bolt {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, #b7bec4, #3d4349 70%);
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.4), 0 1px 2px rgba(0,0,0,0.9);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .amber-border-glow {
+            box-shadow: 0 0 24px rgba(245, 180, 0, 0.22);
+        }
+
+        /* Botón principal industrial ámbar */
+        .btn-amber {
+            background: linear-gradient(180deg, #FFCA28 0%, #F5B400 100%);
+            color: #0F1113;
+            box-shadow: 0 4px 16px rgba(245, 180, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        }
+
+        .btn-amber:hover {
+            background: linear-gradient(180deg, #ffd452 0%, #f5b400 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 22px rgba(245, 180, 0, 0.5);
+        }
+
+        /* Transición suave para el menú hamburguesa */
+        #mobile-menu {
+            transition: max-height 0.32s ease, opacity 0.28s ease;
+        }
+        #mobile-menu.closed {
+            max-height: 0;
+            opacity: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 85vh;
+            opacity: 1;
+            pointer-events: auto;
+            overflow-y: auto;
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0F1113; }
+        ::-webkit-scrollbar-thumb { background: #3a4149; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #F5B400; }
+    </style>
+</head>
+<body class="bg-carbon text-chromeWhite font-inter antialiased selection:bg-amberDiesel selection:text-deepBlack overflow-x-hidden">
+
+    <!-- 1. BARRA SUPERIOR DE ALERTA 24/7 -->
+    <div class="bg-deepBlack border-b border-amberDiesel/40 relative z-50">
+        <div class="hazard-stripe h-1 w-full"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm font-barlow tracking-wider uppercase">
+            <div class="flex items-center gap-2 text-amberDiesel font-bold">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amberDiesel opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amberDiesel"></span>
+                </span>
+                <span>RESCATE CARRETERO 24/7 • TODO EL ESTADO DE MÉXICO</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-chromeWhite/90">
+                <a href="https://wa.me/525634440560?text=Hola%20Moreno%20Diesel%20(Business),%20solicito%20informaci%C3%B3n." target="_blank" rel="noopener" class="hover:text-green-400 transition flex items-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-green-400"></i> Business: <strong>+52 56 3444 0560</strong>
+                </a>
+                <a href="tel:+525587077746" class="hover:text-amberDiesel transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-phone text-amberDiesel"></i> 24/7: <strong>+52 55 8707 7746</strong>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. NAVBAR FIJO CON LOGOTIPO 7785.png Y MENÚ HAMBURGUESA CORREGIDO -->
+    <header class="sticky top-0 z-40 bg-carbonDark/95 backdrop-blur-md border-b border-white/10 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo principal (7785.png) -->
+                <a href="#inicio" class="flex items-center gap-3 group flex-shrink-0">
+                    <img src="7785.png"
+                         onerror="this.onerror=null;this.src='https://placehold.co/96x96/0F1113/F5B400?text=MD';"
+                         alt="Logotipo Moreno Diesel"
+                         class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-amberDiesel shadow-md group-hover:scale-105 transition bg-deepBlack">
+                    <div class="leading-none">
+                        <span class="font-oswald text-xl sm:text-2xl font-bold tracking-tight text-chromeWhite block">
+                            MORENO <span class="text-amberDiesel">DIESEL</span>
+                        </span>
+                        <span class="font-barlow text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-steelMetal font-semibold block">
+                            Servicios Especializados 24/7
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Navegación Escritorio -->
+                <nav class="hidden xl:flex items-center gap-5 font-barlow uppercase font-semibold tracking-wider text-base">
+                    <a href="#inicio" class="text-chromeWhite hover:text-amberDiesel transition">Inicio</a>
+                    <a href="#promocion" class="text-amberDiesel hover:text-amberGlow transition flex items-center gap-1">
+                        <i class="fa-solid fa-fire text-xs"></i> Promo $3,000
+                    </a>
+                    <a href="#servicios" class="text-chromeWhite hover:text-amberDiesel transition">Servicios</a>
+                    <a href="#historia-galeria" class="text-chromeWhite hover:text-amberDiesel transition">Nosotros / Galería y Reseñas</a>
+                    <a href="#cotizador" class="text-chromeWhite hover:text-amberDiesel transition">Cotizador</a>
+                    <a href="#flotillas" class="text-chromeWhite hover:text-amberDiesel transition">Flotillas</a>
+                    <a href="#contacto" class="text-chromeWhite hover:text-amberDiesel transition">Contacto</a>
+                </nav>
+
+                <!-- Botones CTA Escritorio -->
+                <div class="hidden sm:flex items-center gap-2.5">
+                    <a href="https://wa.me/525634440560?text=Hola%20Moreno%20Diesel,%20quisiera%20cotizar%20un%20servicio." target="_blank" rel="noopener"
+                       class="px-3.5 py-2 rounded-lg bg-green-600/20 border border-green-500/40 text-green-300 hover:bg-green-600 hover:text-white font-barlow font-bold uppercase tracking-wider text-sm transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>56 3444 0560</span>
+                    </a>
+                    <a href="tel:+525587077746"
+                       class="btn-amber px-4 py-2 rounded-lg font-oswald font-bold uppercase tracking-wider text-sm transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <span>55 8707 7746</span>
+                    </a>
+                </div>
+
+                <!-- Botón Menú Hamburguesa Móvil -->
+                <button type="button"
+                        id="mobile-menu-btn"
+                        aria-label="Abrir menú de navegación"
+                        aria-expanded="false"
+                        aria-controls="mobile-menu"
+                        class="xl:hidden p-3 rounded-lg bg-deepBlack border-2 border-amberDiesel/60 text-amberDiesel hover:bg-amberDiesel hover:text-deepBlack transition focus:outline-none focus:ring-2 focus:ring-amberDiesel">
+                    <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Panel Deslizante Menú Móvil -->
+        <div id="mobile-menu" class="closed xl:hidden bg-deepBlack border-t border-white/10 shadow-2xl">
+            <div class="px-4 pt-3 pb-6 space-y-2">
+                <a href="#inicio" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Inicio</a>
+                <a href="#promocion" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg text-amberDiesel bg-amberDiesel/10 border border-amberDiesel/30 transition">
+                    <i class="fa-solid fa-fire mr-2"></i>Promoción Preventivo $3,000 MXN
+                </a>
+                <a href="#servicios" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Nuestros Servicios (5)</a>
+                <a href="#historia-galeria" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Nosotros / Galería y Reseñas</a>
+                <a href="#cotizador" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Cotizador Express</a>
+                <a href="#flotillas" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Flotillas Empresariales</a>
+                <a href="#contacto" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Contacto y Redes</a>
+
+                <div class="pt-4 mt-2 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <a href="https://wa.me/525634440560?text=Hola%20Moreno%20Diesel,%20solicito%20informaci%C3%B3n." target="_blank" rel="noopener"
+                       class="w-full py-3 rounded-lg bg-green-600 text-white font-oswald uppercase tracking-wider text-center flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> Business: +52 56 3444 0560
+                    </a>
+                    <a href="tel:+525587077746"
+                       class="w-full btn-amber py-3 rounded-lg font-oswald uppercase tracking-wider text-center flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone"></i> Rescate 24/7: +52 55 8707 7746
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. HERO SECTION -->
+    <section id="inicio" class="relative overflow-hidden py-14 sm:py-20 lg:py-24 border-b border-white/10">
+        <!-- Destellos industriales ámbar -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-96 h-96 bg-amberDiesel/15 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-0 right-0 w-[30rem] h-[30rem] bg-amberDiesel/10 rounded-full blur-[140px]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Columna Izquierda -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amberDiesel/10 border border-amberDiesel/40 text-amberDiesel font-barlow uppercase font-bold tracking-widest text-sm mb-5">
+                        <i class="fa-solid fa-bolt"></i> Atención a Particulares y Flotillas • Facturamos (CFDI)
+                    </div>
+
+                    <h1 class="font-oswald text-5xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-none text-chromeWhite mb-3">
+                        MORENO <span class="text-amberDiesel drop-shadow-[0_0_25px_rgba(245,180,0,0.35)]">DIESEL</span>
+                    </h1>
+                    <p class="font-barlow text-lg sm:text-xl text-chromeWhite/90 font-semibold uppercase tracking-wider mb-4">
+                        Servicios Integrales en Mecánica Diésel &amp; Diagnóstico Electrónico
+                    </p>
+
+                    <p class="font-oswald text-xl sm:text-2xl text-amberDiesel uppercase tracking-wide mb-2">
+                        “Minimizamos el tiempo muerto de tus unidades”
+                    </p>
+                    <p class="font-barlow text-base sm:text-lg text-steelMetal font-semibold uppercase tracking-wider mb-6">
+                        Soluciones diésel, confianza en cada kilómetro.
+                    </p>
+
+                    <p class="text-chromeWhite/85 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+                        Servicio móvil, a domicilio y de <strong class="text-white">rescate carretero 24/7</strong> en <strong class="text-amberDiesel">todo el Estado de México</strong>. Diagnóstico electrónico por escáner (<strong class="text-white">ECM</strong>), mantenimiento de motores, sistemas <strong class="text-white">SCR/Urea/DPF</strong> y frenos neumáticos.
+                    </p>
+
+                    <!-- Botones CTA -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-6">
+                        <a href="https://wa.me/525587077746?text=URGENTE%20-%20Hola%20Moreno%20Diesel,%20solicito%20auxilio%20vial%20inmediato%2024/7." target="_blank" rel="noopener"
+                           class="w-full sm:w-auto btn-amber px-7 py-4 rounded-xl font-oswald text-lg font-bold uppercase tracking-wider transition flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-truck-pickup text-xl"></i>
+                            <span>Auxilio Inmediato 24/7</span>
+                        </a>
+                        <a href="#historia-galeria"
+                           class="w-full sm:w-auto px-7 py-4 rounded-xl bg-carbonDark border-2 border-steelMetal/60 hover:border-amberDiesel text-chromeWhite hover:text-amberDiesel font-oswald text-lg font-bold uppercase tracking-wider transition flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-images text-xl"></i>
+                            <span>Fotos, Reseñas e Historia</span>
+                        </a>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-sm font-barlow uppercase tracking-wider text-steelMetal">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-clock text-amberDiesel"></i> 24 Horas / 365 Días</span>
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-amberDiesel"></i> Todo el Estado de México</span>
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-file-invoice text-amberDiesel"></i> Facturación CFDI</span>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Logotipo 7785.png + Placa Metálica de Víctor Moreno Franco -->
+                <div class="lg:col-span-5">
+                    <div class="metal-card rounded-2xl overflow-hidden amber-border-glow">
+                        <span class="metal-bolt top-3 left-3"></span>
+                        <span class="metal-bolt top-3 right-3"></span>
+                        <span class="metal-bolt bottom-3 left-3"></span>
+                        <span class="metal-bolt bottom-3 right-3"></span>
+                        <div class="hazard-stripe h-2 w-full"></div>
+
+                        <div class="p-6 sm:p-7">
+                            <!-- Logo 7785.png protagonista -->
+                            <div class="flex justify-center mb-5">
+                                <img src="7785.png"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/240x240/0F1113/F5B400?text=MORENO+DIESEL';"
+                                     alt="Logotipo Oficial Moreno Diesel Servicios Especializados"
+                                     class="w-44 h-44 sm:w-52 sm:h-52 object-contain rounded-2xl border border-amberDiesel/40 bg-deepBlack p-2 shadow-2xl">
+                            </div>
+
+                            <!-- Placa Fundador / Líder -->
+                            <div class="bg-deepBlack/90 border border-amberDiesel/45 rounded-xl p-4 mb-5 text-center">
+                                <span class="inline-block px-3 py-0.5 rounded bg-amberDiesel/15 border border-amberDiesel/40 text-amberDiesel font-barlow text-xs font-bold uppercase tracking-widest mb-1.5">
+                                    Fundador • Técnico Especialista
+                                </span>
+                                <h2 class="font-oswald text-2xl sm:text-3xl font-bold uppercase text-chromeWhite leading-tight">
+                 <!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moreno Diesel | Servicios Integrales en Mecánica Diésel & Rescate 24/7</title>
+    <meta name="description" content="Moreno Diesel: Auxilio vial 24/7, rescate carretero, diagnóstico ECM, motores diésel, sistemas SCR/DPF y frenos neumáticos en todo el Estado de México. Fundado por Víctor Moreno Franco.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Oswald (títulos), Barlow Condensed (subtítulos/nav/etiquetas) e Inter (cuerpo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        amberDiesel: '#F5B400',
+                        amberGlow: '#FFCA28',
+                        carbonDark: '#1C1F22',
+                        deepBlack: '#0F1113',
+                        steelMetal: '#7A8288',
+                        chromeWhite: '#F2F4F7',
+                    },
+                    fontFamily: {
+                        oswald: ['Oswald', 'sans-serif'],
+                        barlow: ['Barlow Condensed', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Textura sutil de fibra de carbono oscura */
+        .bg-carbon {
+            background-color: #0F1113;
+            background-image:
+                linear-gradient(45deg, #16191c 25%, transparent 25%),
+                linear-gradient(-45deg, #16191c 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #16191c 75%),
+                linear-gradient(-45deg, transparent 75%, #16191c 75%);
+            background-size: 16px 16px;
+            background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+        }
+
+        /* Franjas de advertencia industrial ámbar/negro */
+        .hazard-stripe {
+            background: repeating-linear-gradient(
+                -45deg,
+                #F5B400,
+                #F5B400 12px,
+                #141619 12px,
+                #141619 24px
+            );
+        }
+
+        /* Placa metálica biselada con tornillos decorativos en las esquinas */
+        .metal-card {
+            position: relative;
+            background: linear-gradient(145deg, #22262a 0%, #15181b 100%);
+            border: 1px solid #3a4149;
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .metal-card:hover {
+            border-color: rgba(245, 180, 0, 0.65);
+            box-shadow: 0 14px 36px -8px rgba(245, 180, 0, 0.16), inset 0 1px 0 rgba(245, 180, 0, 0.25);
+        }
+
+        .metal-bolt {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, #b7bec4, #3d4349 70%);
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.4), 0 1px 2px rgba(0,0,0,0.9);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .amber-border-glow {
+            box-shadow: 0 0 24px rgba(245, 180, 0, 0.22);
+        }
+
+        /* Botón principal industrial ámbar */
+        .btn-amber {
+            background: linear-gradient(180deg, #FFCA28 0%, #F5B400 100%);
+            color: #0F1113;
+            box-shadow: 0 4px 16px rgba(245, 180, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        }
+
+        .btn-amber:hover {
+            background: linear-gradient(180deg, #ffd452 0%, #f5b400 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 22px rgba(245, 180, 0, 0.5);
+        }
+
+        /* Transición suave para el menú hamburguesa */
+        #mobile-menu {
+            transition: max-height 0.32s ease, opacity 0.28s ease;
+        }
+        #mobile-menu.closed {
+            max-height: 0;
+            opacity: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 85vh;
+            opacity: 1;
+            pointer-events: auto;
+            overflow-y: auto;
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0F1113; }
+        ::-webkit-scrollbar-thumb { background: #3a4149; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #F5B400; }
+    </style>
+</head>
+<body class="bg-carbon text-chromeWhite font-inter antialiased selection:bg-amberDiesel selection:text-deepBlack overflow-x-hidden">
+
+    <!-- 1. BARRA SUPERIOR DE ALERTA 24/7 -->
+    <div class="bg-deepBlack border-b border-amberDiesel/40 relative z-50">
+        <div class="hazard-stripe h-1 w-full"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm font-barlow tracking-wider uppercase">
+            <div class="flex items-center gap-2 text-amberDiesel font-bold">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amberDiesel opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amberDiesel"></span>
+                </span>
+                <span>RESCATE CARRETERO 24/7 • TODO EL ESTADO DE MÉXICO</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-chromeWhite/90">
+                <a href="https://wa.me/525634440560?text=Hola%20Moreno%20Diesel%20(Business),%20solicito%20informaci%C3%B3n." target="_blank" rel="noopener" class="hover:text-green-400 transition flex items-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-green-400"></i> Business: <strong>+52 56 3444 0560</strong>
+                </a>
+                <a href="tel:+525587077746" class="hover:text-amberDiesel transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-phone text-amberDiesel"></i> 24/7: <strong>+52 55 8707 7746</strong>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. NAVBAR FIJO CON LOGOTIPO 7785.png Y MENÚ HAMBURGUESA CORREGIDO -->
+    <header class="sticky top-0 z-40 bg-carbonDark/95 backdrop-blur-md border-b border-white/10 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo principal (7785.png) -->
+                <a href="#inicio" class="flex items-center gap-3 group flex-shrink-0">
+                    <img src="7785.png"
+                         onerror="this.onerror=null;this.src='https://placehold.co/96x96/0F1113/F5B400?text=MD';"
+                         alt="Logotipo Moreno Diesel"
+                         class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-amberDiesel shadow-md group-hover:scale-105 transition bg-deepBlack">
+                    <div class="leading-none">
+                        <span class="font-oswald text-xl sm:text-2xl font-bold tracking-tight text-chromeWhite block">
+                            MORENO <span class="text-amberDiesel">DIESEL</span>
+                        </span>
+                        <span class="font-barlow text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-steelMetal font-semibold block">
+                            Servicios Especializados 24/7
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Navegación Escritorio -->
+                <nav class="hidden xl:flex items-center gap-5 font-barlow uppercase font-semibold tracking-wider text-base">
+                    <a href="#inicio" class="text-chromeWhite hover:text-amberDiesel transition">Inicio</a>
+                    <a href="#promocion" class="text-amberDiesel hover:text-amberGlow transition flex items-center gap-1">
+                        <i class="fa-solid fa-fire text-xs"></i> Promo $3,000
+                    </a>
+                    <a href="#servicios" class="text-chromeWhite hover:text-amberDiesel transition">Servicios</a>
+                    <a href="#historia-galeria" class="text-chromeWhite hover:text-amberDiesel transition">Nosotros / Galería y Reseñas</a>
+                    <a href="#cotizador" class="text-chromeWhite hover:text-amberDiesel transition">Cotizador</a>
+                    <a href="#flotillas" class="text-chromeWhite hover:text-amberDiesel transition">Flotillas</a>
+                    <a href="#contacto" class="text-chromeWhite hover:text-amberDiesel transition">Contacto</a>
+                </nav>
+
+                <!-- Botones CTA Escritorio -->
+                <div class="hidden sm:flex items-center gap-2.5">
+                    <a href="https://wa.me/525634440560?text=Hola%20Moreno%20Diesel,%20quisiera%20cotizar%20un%20servicio." target="_blank" rel="noopener"
+                       class="px-3.5 py-2 rounded-lg bg-green-600/20 border border-green-500/40 text-green-300 hover:bg-green-600 hover:text-white font-barlow font-bold uppercase tracking-wider text-sm transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>56 3444 0560</span>
+                    </a>
+                    <a href="tel:+525587077746"
+                       class="btn-amber px-4 py-2 rounded-lg font-oswald font-bold uppercase tracking-wider text-sm transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <span>55 8707 7746</span>
+                    </a>
+                </div>
+
+                <!-- Botón Menú Hamburguesa Móvil -->
+                <button type="button"
+                        id="mobile-menu-btn"
+                        aria-label="Abrir menú de navegación"
+                        aria-expanded="false"
+                        aria-controls="mobile-menu"
+                        class="xl:hidden p-3 rounded-lg bg-deepBlack border-2 border-amberDiesel/60 text-amberDiesel hover:bg-amberDiesel hover:text-deepBlack transition focus:outline-none focus:ring-2 focus:ring-amberDiesel">
+                    <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Panel Deslizante Menú Móvil -->
+        <div id="mobile-menu" class="closed xl:hidden bg-deepBlack border-t border-white/10 shadow-2xl">
+            <div class="px-4 pt-3 pb-6 space-y-2">
+                <a href="#inicio" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Inicio</a>
+                <a href="#promocion" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg text-amberDiesel bg-amberDiesel/10 border border-amberDiesel/30 transition">
+                    <i class="fa-solid fa-fire mr-2"></i>Promoción Preventivo $3,000 MXN
+                </a>
+                <a href="#servicios" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Nuestros Servicios (5)</a>
+                <a href="#historia-galeria" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Nosotros / Galería y Reseñas</a>
+                <a href="#cotizador" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Cotizador Express</a>
+                <a href="#flotillas" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Flotillas Empresariales</a>
+                <a href="#contacto" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Contacto y Redes</a>
+
+                <div class="pt-4 mt-2 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <a href="https://wa.me/525634440560?text=Hola%20Moreno%20Diesel,%20solicito%20informaci%C3%B3n." target="_blank" rel="noopener"
+                       class="w-full py-3 rounded-lg bg-green-600 text-white font-oswald uppercase tracking-wider text-center flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> Business: +52 56 3444 0560
+                    </a>
+                    <a href="tel:+525587077746"
+                       class="w-full btn-amber py-3 rounded-lg font-oswald uppercase tracking-wider text-center flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone"></i> Rescate 24/7: +52 55 8707 7746
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. HERO SECTION -->
+    <section id="inicio" class="relative overflow-hidden py-14 sm:py-20 lg:py-24 border-b border-white/10">
+        <!-- Destellos industriales ámbar -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-96 h-96 bg-amberDiesel/15 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-0 right-0 w-[30rem] h-[30rem] bg-amberDiesel/10 rounded-full blur-[140px]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Columna Izquierda -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amberDiesel/10 border border-amberDiesel/40 text-amberDiesel font-barlow uppercase font-bold tracking-widest text-sm mb-5">
+                        <i class="fa-solid fa-bolt"></i> Atención a Particulares y Flotillas • Facturamos (CFDI)
+                    </div>
+
+                    <h1 class="font-oswald text-5xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-none text-chromeWhite mb-3">
+                        MORENO <span class="text-amberDiesel drop-shadow-[0_0_25px_rgba(245,180,0,0.35)]">DIESEL</span>
+                    </h1>
+                    <p class="font-barlow text-lg sm:text-xl text-chromeWhite/90 font-semibold uppercase tracking-wider mb-4">
+                        Servicios Integrales en Mecánica Diésel &amp; Diagnóstico Electrónico
+                    </p>
+
+                    <p class="font-oswald text-xl sm:text-2xl text-amberDiesel uppercase tracking-wide mb-2">
+                        “Minimizamos el tiempo muerto de tus unidades”
+                    </p>
+                    <p class="font-barlow text-base sm:text-lg text-steelMetal font-semibold uppercase tracking-wider mb-6">
+                        Soluciones diésel, confianza en cada kilómetro.
+                    </p>
+
+                    <p class="text-chromeWhite/85 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+                        Servicio móvil, a domicilio y de <strong class="text-white">rescate carretero 24/7</strong> en <strong class="text-amberDiesel">todo el Estado de México</strong>. Diagnóstico electrónico por escáner (<strong class="text-white">ECM</strong>), mantenimiento de motores, sistemas <strong class="text-white">SCR/Urea/DPF</strong> y frenos neumáticos.
+                    </p>
+
+                    <!-- Botones CTA -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-6">
+                        <a href="https://wa.me/525587077746?text=URGENTE%20-%20Hola%20Moreno%20Diesel,%20solicito%20auxilio%20vial%20inmediato%2024/7." target="_blank" rel="noopener"
+                           class="w-full sm:w-auto btn-amber px-7 py-4 rounded-xl font-oswald text-lg font-bold uppercase tracking-wider transition flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-truck-pickup text-xl"></i>
+                            <span>Auxilio Inmediato 24/7</span>
+                        </a>
+                        <a href="#historia-galeria"
+                           class="w-full sm:w-auto px-7 py-4 rounded-xl bg-carbonDark border-2 border-steelMetal/60 hover:border-amberDiesel text-chromeWhite hover:text-amberDiesel font-oswald text-lg font-bold uppercase tracking-wider transition flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-images text-xl"></i>
+                            <span>Fotos, Reseñas e Historia</span>
+                        </a>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-sm font-barlow uppercase tracking-wider text-steelMetal">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-clock text-amberDiesel"></i> 24 Horas / 365 Días</span>
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-amberDiesel"></i> Todo el Estado de México</span>
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-file-invoice text-amberDiesel"></i> Facturación CFDI</span>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Logotipo 7785.png + Placa Metálica de Víctor Moreno Franco -->
+                <div class="lg:col-span-5">
+                    <div class="metal-card rounded-2xl overflow-hidden amber-border-glow">
+                        <span class="metal-bolt top-3 left-3"></span>
+                        <span class="metal-bolt top-3 right-3"></span>
+                        <span class="metal-bolt bottom-3 left-3"></span>
+                        <span class="metal-bolt bottom-3 right-3"></span>
+                        <div class="hazard-stripe h-2 w-full"></div>
+
+                        <div class="p-6 sm:p-7">
+                            <!-- Logo 7785.png protagonista -->
+                            <div class="flex justify-center mb-5">
+                                <img src="7785.png"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/240x240/0F1113/F5B400?text=MORENO+DIESEL';"
+                                     alt="Logotipo Oficial Moreno Diesel Servicios Especializados"
+                                     class="w-44 h-44 sm:w-52 sm:h-52 object-contain rounded-2xl border border-amberDiesel/40 bg-deepBlack p-2 shadow-2xl">
+                            </div>
+
+                            <!-- Placa Fundador / Líder -->
+                            <div class="bg-deepBlack/90 border border-amberDiesel/45 rounded-xl p-4 mb-5 text-center">
+                                <span class="inline-block px-3 py-0.5 rounded bg-amberDiesel/15 border border-amberDiesel/40 text-amberDiesel font-barlow text-xs font-bold uppercase tracking-widest mb-1.5">
+                                    Fundador • Técnico Especialista
+                                </span>
+                                <h2 class="font-oswald text-2xl sm:text-3xl font-bold uppercase text-chromeWhite leading-tight">
+                 <!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moreno Diesel | Servicios Integrales en Mecánica Diésel & Rescate 24/7</title>
+    <meta name="description" content="Moreno Diesel: Auxilio vial 24/7, rescate carretero, diagnóstico ECM, motores diésel, sistemas SCR/DPF y frenos neumáticos en todo el Estado de México. Fundado por Víctor Moreno Franco.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Oswald (títulos), Barlow Condensed (subtítulos/nav/etiquetas) e Inter (cuerpo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        amberDiesel: '#F5B400',
+                        amberGlow: '#FFCA28',
+                        carbonDark: '#1C1F22',
+                        deepBlack: '#0F1113',
+                        steelMetal: '#7A8288',
+                        chromeWhite: '#F2F4F7',
+                    },
+                    fontFamily: {
+                        oswald: ['Oswald', 'sans-serif'],
+                        barlow: ['Barlow Condensed', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Textura sutil de fibra de carbono oscura */
+        .bg-carbon {
+            background-color: #0F1113;
+            background-image:
+                linear-gradient(45deg, #16191c 25%, transparent 25%),
+                linear-gradient(-45deg, #16191c 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #16191c 75%),
+                linear-gradient(-45deg, transparent 75%, #16191c 75%);
+            background-size: 16px 16px;
+            background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+        }
+
+        /* Franjas de advertencia industrial ámbar/negro */
+        .hazard-stripe {
+            background: repeating-linear-gradient(
+                -45deg,
+                #F5B400,
+                #F5B400 12px,
+                #141619 12px,
+                #141619 24px
+            );
+        }
+
+        /* Placa metálica biselada con tornillos decorativos en las esquinas */
+        .metal-card {
+            position: relative;
+            background: linear-gradient(145deg, #22262a 0%, #15181b 100%);
+            border: 1px solid #3a4149;
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .metal-card:hover {
+            border-color: rgba(245, 180, 0, 0.65);
+            box-shadow: 0 14px 36px -8px rgba(245, 180, 0, 0.16), inset 0 1px 0 rgba(245, 180, 0, 0.25);
+        }
+
+        .metal-bolt {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, #b7bec4, #3d4349 70%);
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.4), 0 1px 2px rgba(0,0,0,0.9);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .amber-border-glow {
+            box-shadow: 0 0 24px rgba(245, 180, 0, 0.22);
+        }
+
+        /* Botón principal industrial ámbar */
+        .btn-amber {
+            background: linear-gradient(180deg, #FFCA28 0%, #F5B400 100%);
+            color: #0F1113;
+            box-shadow: 0 4px 16px rgba(245, 180, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        }
+
+        .btn-amber:hover {
+            background: linear-gradient(180deg, #ffd452 0%, #f5b400 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 22px rgba(245, 180, 0, 0.5);
+        }
+
+        /* Transición suave para el menú hamburguesa */
+        #mobile-menu {
+            transition: max-height 0.32s ease, opacity 0.28s ease;
+        }
+        #mobile-menu.closed {
+            max-height: 0;
+            opacity: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 85vh;
+            opacity: 1;
+            pointer-events: auto;
+            overflow-y: auto;
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0F1113; }
+        ::-webkit-scrollbar-thumb { background: #3a4149; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #F5B400; }
+    </style>
+</head>
+<body class="bg-carbon text-chromeWhite font-inter antialiased selection:bg-amberDiesel selection:text-deepBlack overflow-x-hidden">
+
+    <!-- 1. BARRA SUPERIOR DE ALERTA 24/7 -->
+    <div class="bg-deepBlack border-b border-amberDiesel/40 relative z-50">
+        <div class="hazard-stripe h-1 w-full"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm font-barlow tracking-wider uppercase">
+            <div class="flex items-center gap-2 text-amberDiesel font-bold">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amberDiesel opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amberDiesel"></span>
+                </span>
+                <span>RESCATE CARRETERO 24/7 • TODO EL ESTADO DE MÉXICO</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-chromeWhite/90">
+                <a href="https://wa.me/525634440560?text=Hola%20Moreno%20Diesel%20(Business),%20solicito%20informaci%C3%B3n." target="_blank" rel="noopener" class="hover:text-green-400 transition flex items-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-green-400"></i> Business: <strong>+52 56 3444 0560</strong>
+                </a>
+                <a href="tel:+525587077746" class="hover:text-amberDiesel transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-phone text-amberDiesel"></i> 24/7: <strong>+52 55 8707 7746</strong>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. NAVBAR FIJO CON LOGOTIPO 7785.png Y MENÚ HAMBURGUESA CORREGIDO -->
+    <header class="sticky top-0 z-40 bg-carbonDark/95 backdrop-blur-md border-b border-white/10 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo principal (7785.png) -->
+                <a href="#inicio" class="flex items-center gap-3 group flex-shrink-0">
+                    <img src="7785.png"
+                         onerror="this.onerror=null;this.src='https://placehold.co/96x96/0F1113/F5B400?text=MD';"
+                         alt="Logotipo Moreno Diesel"
+                         class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-amberDiesel shadow-md group-hover:scale-105 transition bg-deepBlack">
+                    <div class="leading-none">
+                        <span class="font-oswald text-xl sm:text-2xl font-bold tracking-tight text-chromeWhite block">
+                            MORENO <span class="text-amberDiesel">DIESEL</span>
+                        </span>
+                        <span class="font-barlow text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-steelMetal font-semibold block">
+                            Servicios Especializados 24/7
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Navegación Escritorio -->
+                <nav class="hidden xl:flex items-center gap-5 font-barlow uppercase font-semibold tracking-wider text-base">
+                    <a href="#inicio" class="text-chromeWhite hover:text-amberDiesel transition">Inicio</a>
+                    <a href="#promocion" class="text-amberDiesel hover:text-amberGlow transition flex items-center gap-1">
+                        <i class="fa-solid fa-fire text-xs"></i> Promo $3,000
+                    </a>
+                    <a href="#servicios" class="text-chromeWhite hover:text-amberDiesel transition">Servicios</a>
+                    <a href="#historia-galeria" class="text-chromeWhite hover:text-amberDiesel transition">Nosotros / Galería y Reseñas</a>
+                    <a href="#cotizador" class="text-chromeWhite hover:text-amberDiesel transition">Cotizador</a>
+                    <a href="#flotillas" class="text-chromeWhite hover:text-amberDiesel transition">Flotillas</a>
+                    <a href="#contacto" class="text-chromeWhite hover:text-amberDiesel transition">Contacto</a>
+                </nav>
+
+                <!-- Botones CTA Escritorio -->
+                <div class="hidden sm:flex items-center gap-2.5">
+                    <a href="https://wa.me/525634440560?text=Hola%20Moreno%20Diesel,%20quisiera%20cotizar%20un%20servicio." target="_blank" rel="noopener"
+                       class="px-3.5 py-2 rounded-lg bg-green-600/20 border border-green-500/40 text-green-300 hover:bg-green-600 hover:text-white font-barlow font-bold uppercase tracking-wider text-sm transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>56 3444 0560</span>
+                    </a>
+                    <a href="tel:+525587077746"
+                       class="btn-amber px-4 py-2 rounded-lg font-oswald font-bold uppercase tracking-wider text-sm transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <span>55 8707 7746</span>
+                    </a>
+                </div>
+
+                <!-- Botón Menú Hamburguesa Móvil -->
+                <button type="button"
+                        id="mobile-menu-btn"
+                        aria-label="Abrir menú de navegación"
+                        aria-expanded="false"
+                        aria-controls="mobile-menu"
+                        class="xl:hidden p-3 rounded-lg bg-deepBlack border-2 border-amberDiesel/60 text-amberDiesel hover:bg-amberDiesel hover:text-deepBlack transition focus:outline-none focus:ring-2 focus:ring-amberDiesel">
+                    <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Panel Deslizante Menú Móvil -->
+        <div id="mobile-menu" class="closed xl:hidden bg-deepBlack border-t border-white/10 shadow-2xl">
+            <div class="px-4 pt-3 pb-6 space-y-2">
+                <a href="#inicio" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Inicio</a>
+                <a href="#promocion" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg text-amberDiesel bg-amberDiesel/10 border border-amberDiesel/30 transition">
+                    <i class="fa-solid fa-fire mr-2"></i>Promoción Preventivo $3,000 MXN
+                </a>
+                <a href="#servicios" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Nuestros Servicios (5)</a>
+                <a href="#historia-galeria" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Nosotros / Galería y Reseñas</a>
+                <a href="#cotizador" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Cotizador Express</a>
+                <a href="#flotillas" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Flotillas Empresariales</a>
+                <a href="#contacto" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Contacto y Redes</a>
+
+                <div class="pt-4 mt-2 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <a href="https://wa.me/525634440560?text=Hola%20Moreno%20Diesel,%20solicito%20informaci%C3%B3n." target="_blank" rel="noopener"
+                       class="w-full py-3 rounded-lg bg-green-600 text-white font-oswald uppercase tracking-wider text-center flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> Business: +52 56 3444 0560
+                    </a>
+                    <a href="tel:+525587077746"
+                       class="w-full btn-amber py-3 rounded-lg font-oswald uppercase tracking-wider text-center flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone"></i> Rescate 24/7: +52 55 8707 7746
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. HERO SECTION -->
+    <section id="inicio" class="relative overflow-hidden py-14 sm:py-20 lg:py-24 border-b border-white/10">
+        <!-- Destellos industriales ámbar -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-96 h-96 bg-amberDiesel/15 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-0 right-0 w-[30rem] h-[30rem] bg-amberDiesel/10 rounded-full blur-[140px]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Columna Izquierda -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amberDiesel/10 border border-amberDiesel/40 text-amberDiesel font-barlow uppercase font-bold tracking-widest text-sm mb-5">
+                        <i class="fa-solid fa-bolt"></i> Atención a Particulares y Flotillas • Facturamos (CFDI)
+                    </div>
+
+                    <h1 class="font-oswald text-5xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-none text-chromeWhite mb-3">
+                        MORENO <span class="text-amberDiesel drop-shadow-[0_0_25px_rgba(245,180,0,0.35)]">DIESEL</span>
+                    </h1>
+                    <p class="font-barlow text-lg sm:text-xl text-chromeWhite/90 font-semibold uppercase tracking-wider mb-4">
+                        Servicios Integrales en Mecánica Diésel &amp; Diagnóstico Electrónico
+                    </p>
+
+                    <p class="font-oswald text-xl sm:text-2xl text-amberDiesel uppercase tracking-wide mb-2">
+                        “Minimizamos el tiempo muerto de tus unidades”
+                    </p>
+                    <p class="font-barlow text-base sm:text-lg text-steelMetal font-semibold uppercase tracking-wider mb-6">
+                        Soluciones diésel, confianza en cada kilómetro.
+                    </p>
+
+                    <p class="text-chromeWhite/85 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+                        Servicio móvil, a domicilio y de <strong class="text-white">rescate carretero 24/7</strong> en <strong class="text-amberDiesel">todo el Estado de México</strong>. Diagnóstico electrónico por escáner (<strong class="text-white">ECM</strong>), mantenimiento de motores, sistemas <strong class="text-white">SCR/Urea/DPF</strong> y frenos neumáticos.
+                    </p>
+
+                    <!-- Botones CTA -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-6">
+                        <a href="https://wa.me/525587077746?text=URGENTE%20-%20Hola%20Moreno%20Diesel,%20solicito%20auxilio%20vial%20inmediato%2024/7." target="_blank" rel="noopener"
+                           class="w-full sm:w-auto btn-amber px-7 py-4 rounded-xl font-oswald text-lg font-bold uppercase tracking-wider transition flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-truck-pickup text-xl"></i>
+                            <span>Auxilio Inmediato 24/7</span>
+                        </a>
+                        <a href="#historia-galeria"
+                           class="w-full sm:w-auto px-7 py-4 rounded-xl bg-carbonDark border-2 border-steelMetal/60 hover:border-amberDiesel text-chromeWhite hover:text-amberDiesel font-oswald text-lg font-bold uppercase tracking-wider transition flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-images text-xl"></i>
+                            <span>Fotos, Reseñas e Historia</span>
+                        </a>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-sm font-barlow uppercase tracking-wider text-steelMetal">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-clock text-amberDiesel"></i> 24 Horas / 365 Días</span>
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-amberDiesel"></i> Todo el Estado de México</span>
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-file-invoice text-amberDiesel"></i> Facturación CFDI</span>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Logotipo 7785.png + Placa Metálica de Víctor Moreno Franco -->
+                <div class="lg:col-span-5">
+                    <div class="metal-card rounded-2xl overflow-hidden amber-border-glow">
+                        <span class="metal-bolt top-3 left-3"></span>
+                        <span class="metal-bolt top-3 right-3"></span>
+                        <span class="metal-bolt bottom-3 left-3"></span>
+                        <span class="metal-bolt bottom-3 right-3"></span>
+                        <div class="hazard-stripe h-2 w-full"></div>
+
+                        <div class="p-6 sm:p-7">
+                            <!-- Logo 7785.png protagonista -->
+                            <div class="flex justify-center mb-5">
+                                <img src="7785.png"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/240x240/0F1113/F5B400?text=MORENO+DIESEL';"
+                                     alt="Logotipo Oficial Moreno Diesel Servicios Especializados"
+                                     class="w-44 h-44 sm:w-52 sm:h-52 object-contain rounded-2xl border border-amberDiesel/40 bg-deepBlack p-2 shadow-2xl">
+                            </div>
+
+                            <!-- Placa Fundador / Líder -->
+                            <div class="bg-deepBlack/90 border border-amberDiesel/45 rounded-xl p-4 mb-5 text-center">
+                                <span class="inline-block px-3 py-0.5 rounded bg-amberDiesel/15 border border-amberDiesel/40 text-amberDiesel font-barlow text-xs font-bold uppercase tracking-widest mb-1.5">
+                                    Fundador • Técnico Especialista
+                                </span>
+                                <h2 class="font-oswald text-2xl sm:text-3xl font-bold uppercase text-chromeWhite leading-tight">
+                 <!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moreno Diesel | Servicios Integrales en Mecánica Diésel & Rescate 24/7</title>
+    <meta name="description" content="Moreno Diesel: Auxilio vial 24/7, rescate carretero, diagnóstico ECM, motores diésel, sistemas SCR/DPF y frenos neumáticos en todo el Estado de México. Fundado por Víctor Moreno Franco.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Oswald (títulos), Barlow Condensed (subtítulos/nav/etiquetas) e Inter (cuerpo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        amberDiesel: '#F5B400',
+                        amberGlow: '#FFCA28',
+                        carbonDark: '#1C1F22',
+                        deepBlack: '#0F1113',
+                        steelMetal: '#7A8288',
+                        chromeWhite: '#F2F4F7',
+                    },
+                    fontFamily: {
+                        oswald: ['Oswald', 'sans-serif'],
+                        barlow: ['Barlow Condensed', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Textura sutil de fibra de carbono oscura */
+        .bg-carbon {
+            background-color: #0F1113;
+            background-image:
+                linear-gradient(45deg, #16191c 25%, transparent 25%),
+                linear-gradient(-45deg, #16191c 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #16191c 75%),
+                linear-gradient(-45deg, transparent 75%, #16191c 75%);
+            background-size: 16px 16px;
+            background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+        }
+
+        /* Franjas de advertencia industrial ámbar/negro */
+        .hazard-stripe {
+            background: repeating-linear-gradient(
+                -45deg,
+                #F5B400,
+                #F5B400 12px,
+                #141619 12px,
+                #141619 24px
+            );
+        }
+
+        /* Placa metálica biselada con tornillos decorativos en las esquinas */
+        .metal-card {
+            position: relative;
+            background: linear-gradient(145deg, #22262a 0%, #15181b 100%);
+            border: 1px solid #3a4149;
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .metal-card:hover {
+            border-color: rgba(245, 180, 0, 0.65);
+            box-shadow: 0 14px 36px -8px rgba(245, 180, 0, 0.16), inset 0 1px 0 rgba(245, 180, 0, 0.25);
+        }
+
+        .metal-bolt {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, #b7bec4, #3d4349 70%);
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.4), 0 1px 2px rgba(0,0,0,0.9);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .amber-border-glow {
+            box-shadow: 0 0 24px rgba(245, 180, 0, 0.22);
+        }
+
+        /* Botón principal industrial ámbar */
+        .btn-amber {
+            background: linear-gradient(180deg, #FFCA28 0%, #F5B400 100%);
+            color: #0F1113;
+            box-shadow: 0 4px 16px rgba(245, 180, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        }
+
+        .btn-amber:hover {
+            background: linear-gradient(180deg, #ffd452 0%, #f5b400 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 22px rgba(245, 180, 0, 0.5);
+        }
+
+        /* Transición suave para el menú hamburguesa */
+        #mobile-menu {
+            transition: max-height 0.32s ease, opacity 0.28s ease;
+        }
+        #mobile-menu.closed {
+            max-height: 0;
+            opacity: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 85vh;
+            opacity: 1;
+            pointer-events: auto;
+            overflow-y: auto;
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0F1113; }
+        ::-webkit-scrollbar-thumb { background: #3a4149; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #F5B400; }
+    </style>
+</head>
+<body class="bg-carbon text-chromeWhite font-inter antialiased selection:bg-amberDiesel selection:text-deepBlack overflow-x-hidden">
+
+    <!-- 1. BARRA SUPERIOR DE ALERTA 24/7 -->
+    <div class="bg-deepBlack border-b border-amberDiesel/40 relative z-50">
+        <div class="hazard-stripe h-1 w-full"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm font-barlow tracking-wider uppercase">
+            <div class="flex items-center gap-2 text-amberDiesel font-bold">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amberDiesel opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amberDiesel"></span>
+                </span>
+                <span>RESCATE CARRETERO 24/7 • TODO EL ESTADO DE MÉXICO</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-chromeWhite/90">
+                <a href="https://wa.me/525634440560?text=Hola%20Moreno%20Diesel%20(Business),%20solicito%20informaci%C3%B3n." target="_blank" rel="noopener" class="hover:text-green-400 transition flex items-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-green-400"></i> Business: <strong>+52 56 3444 0560</strong>
+                </a>
+                <a href="tel:+525587077746" class="hover:text-amberDiesel transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-phone text-amberDiesel"></i> 24/7: <strong>+52 55 8707 7746</strong>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. NAVBAR FIJO CON LOGOTIPO 7785.png Y MENÚ HAMBURGUESA CORREGIDO -->
+    <header class="sticky top-0 z-40 bg-carbonDark/95 backdrop-blur-md border-b border-white/10 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo principal (7785.png) -->
+                <a href="#inicio" class="flex items-center gap-3 group flex-shrink-0">
+                    <img src="7785.png"
+                         onerror="this.onerror=null;this.src='https://placehold.co/96x96/0F1113/F5B400?text=MD';"
+                         alt="Logotipo Moreno Diesel"
+                         class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-amberDiesel shadow-md group-hover:scale-105 transition bg-deepBlack">
+                    <div class="leading-none">
+                        <span class="font-oswald text-xl sm:text-2xl font-bold tracking-tight text-chromeWhite block">
+                            MORENO <span class="text-amberDiesel">DIESEL</span>
+                        </span>
+                        <span class="font-barlow text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-steelMetal font-semibold block">
+                            Servicios Especializados 24/7
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Navegación Escritorio -->
+                <nav class="hidden xl:flex items-center gap-5 font-barlow uppercase font-semibold tracking-wider text-base">
+                    <a href="#inicio" class="text-chromeWhite hover:text-amberDiesel transition">Inicio</a>
+                    <a href="#promocion" class="text-amberDiesel hover:text-amberGlow transition flex items-center gap-1">
+                        <i class="fa-solid fa-fire text-xs"></i> Promo $3,000
+                    </a>
+                    <a href="#servicios" class="text-chromeWhite hover:text-amberDiesel transition">Servicios</a>
+                    <a href="#historia-galeria" class="text-chromeWhite hover:text-amberDiesel transition">Nosotros / Galería y Reseñas</a>
+                    <a href="#cotizador" class="text-chromeWhite hover:text-amberDiesel transition">Cotizador</a>
+                    <a href="#flotillas" class="text-chromeWhite hover:text-amberDiesel transition">Flotillas</a>
+                    <a href="#contacto" class="text-chromeWhite hover:text-amberDiesel transition">Contacto</a>
+                </nav>
+
+                <!-- Botones CTA Escritorio -->
+                <div class="hidden sm:flex items-center gap-2.5">
+                    <a href="https://wa.me/525634440560?text=Hola%20Moreno%20Diesel,%20quisiera%20cotizar%20un%20servicio." target="_blank" rel="noopener"
+                       class="px-3.5 py-2 rounded-lg bg-green-600/20 border border-green-500/40 text-green-300 hover:bg-green-600 hover:text-white font-barlow font-bold uppercase tracking-wider text-sm transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>56 3444 0560</span>
+                    </a>
+                    <a href="tel:+525587077746"
+                       class="btn-amber px-4 py-2 rounded-lg font-oswald font-bold uppercase tracking-wider text-sm transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <span>55 8707 7746</span>
+                    </a>
+                </div>
+
+                <!-- Botón Menú Hamburguesa Móvil -->
+                <button type="button"
+                        id="mobile-menu-btn"
+                        aria-label="Abrir menú de navegación"
+                        aria-expanded="false"
+                        aria-controls="mobile-menu"
+                        class="xl:hidden p-3 rounded-lg bg-deepBlack border-2 border-amberDiesel/60 text-amberDiesel hover:bg-amberDiesel hover:text-deepBlack transition focus:outline-none focus:ring-2 focus:ring-amberDiesel">
+                    <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Panel Deslizante Menú Móvil -->
+        <div id="mobile-menu" class="closed xl:hidden bg-deepBlack border-t border-white/10 shadow-2xl">
+            <div class="px-4 pt-3 pb-6 space-y-2">
+                <a href="#inicio" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Inicio</a>
+                <a href="#promocion" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg text-amberDiesel bg-amberDiesel/10 border border-amberDiesel/30 transition">
+                    <i class="fa-solid fa-fire mr-2"></i>Promoción Preventivo $3,000 MXN
+                </a>
+                <a href="#servicios" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Nuestros Servicios (5)</a>
+                <a href="#historia-galeria" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Nosotros / Galería y Reseñas</a>
+                <a href="#cotizador" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Cotizador Express</a>
+                <a href="#flotillas" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Flotillas Empresariales</a>
+                <a href="#contacto" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Contacto y Redes</a>
+
+                <div class="pt-4 mt-2 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <a href="https://wa.me/525634440560?text=Hola%20Moreno%20Diesel,%20solicito%20informaci%C3%B3n." target="_blank" rel="noopener"
+                       class="w-full py-3 rounded-lg bg-green-600 text-white font-oswald uppercase tracking-wider text-center flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> Business: +52 56 3444 0560
+                    </a>
+                    <a href="tel:+525587077746"
+                       class="w-full btn-amber py-3 rounded-lg font-oswald uppercase tracking-wider text-center flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone"></i> Rescate 24/7: +52 55 8707 7746
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. HERO SECTION -->
+    <section id="inicio" class="relative overflow-hidden py-14 sm:py-20 lg:py-24 border-b border-white/10">
+        <!-- Destellos industriales ámbar -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-96 h-96 bg-amberDiesel/15 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-0 right-0 w-[30rem] h-[30rem] bg-amberDiesel/10 rounded-full blur-[140px]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Columna Izquierda -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amberDiesel/10 border border-amberDiesel/40 text-amberDiesel font-barlow uppercase font-bold tracking-widest text-sm mb-5">
+                        <i class="fa-solid fa-bolt"></i> Atención a Particulares y Flotillas • Facturamos (CFDI)
+                    </div>
+
+                    <h1 class="font-oswald text-5xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-none text-chromeWhite mb-3">
+                        MORENO <span class="text-amberDiesel drop-shadow-[0_0_25px_rgba(245,180,0,0.35)]">DIESEL</span>
+                    </h1>
+                    <p class="font-barlow text-lg sm:text-xl text-chromeWhite/90 font-semibold uppercase tracking-wider mb-4">
+                        Servicios Integrales en Mecánica Diésel &amp; Diagnóstico Electrónico
+                    </p>
+
+                    <p class="font-oswald text-xl sm:text-2xl text-amberDiesel uppercase tracking-wide mb-2">
+                        “Minimizamos el tiempo muerto de tus unidades”
+                    </p>
+                    <p class="font-barlow text-base sm:text-lg text-steelMetal font-semibold uppercase tracking-wider mb-6">
+                        Soluciones diésel, confianza en cada kilómetro.
+                    </p>
+
+                    <p class="text-chromeWhite/85 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+                        Servicio móvil, a domicilio y de <strong class="text-white">rescate carretero 24/7</strong> en <strong class="text-amberDiesel">todo el Estado de México</strong>. Diagnóstico electrónico por escáner (<strong class="text-white">ECM</strong>), mantenimiento de motores, sistemas <strong class="text-white">SCR/Urea/DPF</strong> y frenos neumáticos.
+                    </p>
+
+                    <!-- Botones CTA -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-6">
+                        <a href="https://wa.me/525587077746?text=URGENTE%20-%20Hola%20Moreno%20Diesel,%20solicito%20auxilio%20vial%20inmediato%2024/7." target="_blank" rel="noopener"
+                           class="w-full sm:w-auto btn-amber px-7 py-4 rounded-xl font-oswald text-lg font-bold uppercase tracking-wider transition flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-truck-pickup text-xl"></i>
+                            <span>Auxilio Inmediato 24/7</span>
+                        </a>
+                        <a href="#historia-galeria"
+                           class="w-full sm:w-auto px-7 py-4 rounded-xl bg-carbonDark border-2 border-steelMetal/60 hover:border-amberDiesel text-chromeWhite hover:text-amberDiesel font-oswald text-lg font-bold uppercase tracking-wider transition flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-images text-xl"></i>
+                            <span>Fotos, Reseñas e Historia</span>
+                        </a>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-sm font-barlow uppercase tracking-wider text-steelMetal">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-clock text-amberDiesel"></i> 24 Horas / 365 Días</span>
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-amberDiesel"></i> Todo el Estado de México</span>
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-file-invoice text-amberDiesel"></i> Facturación CFDI</span>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Logotipo 7785.png + Placa Metálica de Víctor Moreno Franco -->
+                <div class="lg:col-span-5">
+                    <div class="metal-card rounded-2xl overflow-hidden amber-border-glow">
+                        <span class="metal-bolt top-3 left-3"></span>
+                        <span class="metal-bolt top-3 right-3"></span>
+                        <span class="metal-bolt bottom-3 left-3"></span>
+                        <span class="metal-bolt bottom-3 right-3"></span>
+                        <div class="hazard-stripe h-2 w-full"></div>
+
+                        <div class="p-6 sm:p-7">
+                            <!-- Logo 7785.png protagonista -->
+                            <div class="flex justify-center mb-5">
+                                <img src="7785.png"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/240x240/0F1113/F5B400?text=MORENO+DIESEL';"
+                                     alt="Logotipo Oficial Moreno Diesel Servicios Especializados"
+                                     class="w-44 h-44 sm:w-52 sm:h-52 object-contain rounded-2xl border border-amberDiesel/40 bg-deepBlack p-2 shadow-2xl">
+                            </div>
+
+                            <!-- Placa Fundador / Líder -->
+                            <div class="bg-deepBlack/90 border border-amberDiesel/45 rounded-xl p-4 mb-5 text-center">
+                                <span class="inline-block px-3 py-0.5 rounded bg-amberDiesel/15 border border-amberDiesel/40 text-amberDiesel font-barlow text-xs font-bold uppercase tracking-widest mb-1.5">
+                                    Fundador • Técnico Especialista
+                                </span>
+                                <h2 class="font-oswald text-2xl sm:text-3xl font-bold uppercase text-chromeWhite leading-tight">
+                 <!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moreno Diesel | Servicios Integrales en Mecánica Diésel & Rescate 24/7</title>
+    <meta name="description" content="Moreno Diesel: Auxilio vial 24/7, rescate carretero, diagnóstico ECM, motores diésel, sistemas SCR/DPF y frenos neumáticos en todo el Estado de México. Fundado por Víctor Moreno Franco.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Oswald (títulos), Barlow Condensed (subtítulos/nav/etiquetas) e Inter (cuerpo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        amberDiesel: '#F5B400',
+                        amberGlow: '#FFCA28',
+                        carbonDark: '#1C1F22',
+                        deepBlack: '#0F1113',
+                        steelMetal: '#7A8288',
+                        chromeWhite: '#F2F4F7',
+                    },
+                    fontFamily: {
+                        oswald: ['Oswald', 'sans-serif'],
+                        barlow: ['Barlow Condensed', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Textura sutil de fibra de carbono oscura */
+        .bg-carbon {
+            background-color: #0F1113;
+            background-image:
+                linear-gradient(45deg, #16191c 25%, transparent 25%),
+                linear-gradient(-45deg, #16191c 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #16191c 75%),
+                linear-gradient(-45deg, transparent 75%, #16191c 75%);
+            background-size: 16px 16px;
+            background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+        }
+
+        /* Franjas de advertencia industrial ámbar/negro */
+        .hazard-stripe {
+            background: repeating-linear-gradient(
+                -45deg,
+                #F5B400,
+                #F5B400 12px,
+                #141619 12px,
+                #141619 24px
+            );
+        }
+
+        /* Placa metálica biselada con tornillos decorativos en las esquinas */
+        .metal-card {
+            position: relative;
+            background: linear-gradient(145deg, #22262a 0%, #15181b 100%);
+            border: 1px solid #3a4149;
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .metal-card:hover {
+            border-color: rgba(245, 180, 0, 0.65);
+            box-shadow: 0 14px 36px -8px rgba(245, 180, 0, 0.16), inset 0 1px 0 rgba(245, 180, 0, 0.25);
+        }
+
+        .metal-bolt {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, #b7bec4, #3d4349 70%);
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.4), 0 1px 2px rgba(0,0,0,0.9);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .amber-border-glow {
+            box-shadow: 0 0 24px rgba(245, 180, 0, 0.22);
+        }
+
+        /* Botón principal industrial ámbar */
+        .btn-amber {
+            background: linear-gradient(180deg, #FFCA28 0%, #F5B400 100%);
+            color: #0F1113;
+            box-shadow: 0 4px 16px rgba(245, 180, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        }
+
+        .btn-amber:hover {
+            background: linear-gradient(180deg, #ffd452 0%, #f5b400 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 22px rgba(245, 180, 0, 0.5);
+        }
+
+        /* Transición suave para el menú hamburguesa */
+        #mobile-menu {
+            transition: max-height 0.32s ease, opacity 0.28s ease;
+        }
+        #mobile-menu.closed {
+            max-height: 0;
+            opacity: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 85vh;
+            opacity: 1;
+            pointer-events: auto;
+            overflow-y: auto;
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0F1113; }
+        ::-webkit-scrollbar-thumb { background: #3a4149; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #F5B400; }
+    </style>
+</head>
+<body class="bg-carbon text-chromeWhite font-inter antialiased selection:bg-amberDiesel selection:text-deepBlack overflow-x-hidden">
+
+    <!-- 1. BARRA SUPERIOR DE ALERTA 24/7 -->
+    <div class="bg-deepBlack border-b border-amberDiesel/40 relative z-50">
+        <div class="hazard-stripe h-1 w-full"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm font-barlow tracking-wider uppercase">
+            <div class="flex items-center gap-2 text-amberDiesel font-bold">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amberDiesel opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amberDiesel"></span>
+                </span>
+                <span>RESCATE CARRETERO 24/7 • TODO EL ESTADO DE MÉXICO</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-chromeWhite/90">
+                <a href="https://wa.me/525634440560?text=Hola%20Moreno%20Diesel%20(Business),%20solicito%20informaci%C3%B3n." target="_blank" rel="noopener" class="hover:text-green-400 transition flex items-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-green-400"></i> Business: <strong>+52 56 3444 0560</strong>
+                </a>
+                <a href="tel:+525587077746" class="hover:text-amberDiesel transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-phone text-amberDiesel"></i> 24/7: <strong>+52 55 8707 7746</strong>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. NAVBAR FIJO CON LOGOTIPO 7785.png Y MENÚ HAMBURGUESA CORREGIDO -->
+    <header class="sticky top-0 z-40 bg-carbonDark/95 backdrop-blur-md border-b border-white/10 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo principal (7785.png) -->
+                <a href="#inicio" class="flex items-center gap-3 group flex-shrink-0">
+                    <img src="7785.png"
+                         onerror="this.onerror=null;this.src='https://placehold.co/96x96/0F1113/F5B400?text=MD';"
+                         alt="Logotipo Moreno Diesel"
+                         class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-amberDiesel shadow-md group-hover:scale-105 transition bg-deepBlack">
+                    <div class="leading-none">
+                        <span class="font-oswald text-xl sm:text-2xl font-bold tracking-tight text-chromeWhite block">
+                            MORENO <span class="text-amberDiesel">DIESEL</span>
+                        </span>
+                        <span class="font-barlow text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-steelMetal font-semibold block">
+                            Servicios Especializados 24/7
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Navegación Escritorio -->
+                <nav class="hidden xl:flex items-center gap-5 font-barlow uppercase font-semibold tracking-wider text-base">
+                    <a href="#inicio" class="text-chromeWhite hover:text-amberDiesel transition">Inicio</a>
+                    <a href="#promocion" class="text-amberDiesel hover:text-amberGlow transition flex items-center gap-1">
+                        <i class="fa-solid fa-fire text-xs"></i> Promo $3,000
+                    </a>
+                    <a href="#servicios" class="text-chromeWhite hover:text-amberDiesel transition">Servicios</a>
+                    <a href="#historia-galeria" class="text-chromeWhite hover:text-amberDiesel transition">Nosotros / Galería y Reseñas</a>
+                    <a href="#cotizador" class="text-chromeWhite hover:text-amberDiesel transition">Cotizador</a>
+                    <a href="#flotillas" class="text-chromeWhite hover:text-amberDiesel transition">Flotillas</a>
+                    <a href="#contacto" class="text-chromeWhite hover:text-amberDiesel transition">Contacto</a>
+                </nav>
+
+                <!-- Botones CTA Escritorio -->
+                <div class="hidden sm:flex items-center gap-2.5">
+                    <a href="https://wa.me/525634440560?text=Hola%20Moreno%20Diesel,%20quisiera%20cotizar%20un%20servicio." target="_blank" rel="noopener"
+                       class="px-3.5 py-2 rounded-lg bg-green-600/20 border border-green-500/40 text-green-300 hover:bg-green-600 hover:text-white font-barlow font-bold uppercase tracking-wider text-sm transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>56 3444 0560</span>
+                    </a>
+                    <a href="tel:+525587077746"
+                       class="btn-amber px-4 py-2 rounded-lg font-oswald font-bold uppercase tracking-wider text-sm transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <span>55 8707 7746</span>
+                    </a>
+                </div>
+
+                <!-- Botón Menú Hamburguesa Móvil -->
+                <button type="button"
+                        id="mobile-menu-btn"
+                        aria-label="Abrir menú de navegación"
+                        aria-expanded="false"
+                        aria-controls="mobile-menu"
+                        class="xl:hidden p-3 rounded-lg bg-deepBlack border-2 border-amberDiesel/60 text-amberDiesel hover:bg-amberDiesel hover:text-deepBlack transition focus:outline-none focus:ring-2 focus:ring-amberDiesel">
+                    <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Panel Deslizante Menú Móvil -->
+        <div id="mobile-menu" class="closed xl:hidden bg-deepBlack border-t border-white/10 shadow-2xl">
+            <div class="px-4 pt-3 pb-6 space-y-2">
+                <a href="#inicio" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Inicio</a>
+                <a href="#promocion" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg text-amberDiesel bg-amberDiesel/10 border border-amberDiesel/30 transition">
+                    <i class="fa-solid fa-fire mr-2"></i>Promoción Preventivo $3,000 MXN
+                </a>
+                <a href="#servicios" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Nuestros Servicios (5)</a>
+                <a href="#historia-galeria" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Nosotros / Galería y Reseñas</a>
+                <a href="#cotizador" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Cotizador Express</a>
+                <a href="#flotillas" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Flotillas Empresariales</a>
+                <a href="#contacto" class="mobile-link block px-4 py-3 rounded-lg font-barlow uppercase font-bold text-lg hover:bg-white/5 hover:text-amberDiesel transition">Contacto y Redes</a>
+
+                <div class="pt-4 mt-2 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <a href="https://wa.me/525634440560?text=Hola%20Moreno%20Diesel,%20solicito%20informaci%C3%B3n." target="_blank" rel="noopener"
+                       class="w-full py-3 rounded-lg bg-green-600 text-white font-oswald uppercase tracking-wider text-center flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> Business: +52 56 3444 0560
+                    </a>
+                    <a href="tel:+525587077746"
+                       class="w-full btn-amber py-3 rounded-lg font-oswald uppercase tracking-wider text-center flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone"></i> Rescate 24/7: +52 55 8707 7746
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. HERO SECTION -->
+    <section id="inicio" class="relative overflow-hidden py-14 sm:py-20 lg:py-24 border-b border-white/10">
+        <!-- Destellos industriales ámbar -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-96 h-96 bg-amberDiesel/15 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-0 right-0 w-[30rem] h-[30rem] bg-amberDiesel/10 rounded-full blur-[140px]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Columna Izquierda -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amberDiesel/10 border border-amberDiesel/40 text-amberDiesel font-barlow uppercase font-bold tracking-widest text-sm mb-5">
+                        <i class="fa-solid fa-bolt"></i> Atención a Particulares y Flotillas • Facturamos (CFDI)
+                    </div>
+
+                    <h1 class="font-oswald text-5xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-none text-chromeWhite mb-3">
+                        MORENO <span class="text-amberDiesel drop-shadow-[0_0_25px_rgba(245,180,0,0.35)]">DIESEL</span>
+                    </h1>
+                    <p class="font-barlow text-lg sm:text-xl text-chromeWhite/90 font-semibold uppercase tracking-wider mb-4">
+                        Servicios Integrales en Mecánica Diésel &amp; Diagnóstico Electrónico
+                    </p>
+
+                    <p class="font-oswald text-xl sm:text-2xl text-amberDiesel uppercase tracking-wide mb-2">
+                        “Minimizamos el tiempo muerto de tus unidades”
+                    </p>
+                    <p class="font-barlow text-base sm:text-lg text-steelMetal font-semibold uppercase tracking-wider mb-6">
+                        Soluciones diésel, confianza en cada kilómetro.
+                    </p>
+
+                    <p class="text-chromeWhite/85 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+                        Servicio móvil, a domicilio y de <strong class="text-white">rescate carretero 24/7</strong> en <strong class="text-amberDiesel">todo el Estado de México</strong>. Diagnóstico electrónico por escáner (<strong class="text-white">ECM</strong>), mantenimiento de motores, sistemas <strong class="text-white">SCR/Urea/DPF</strong> y frenos neumáticos.
+                    </p>
+
+                    <!-- Botones CTA -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-6">
+                        <a href="https://wa.me/525587077746?text=URGENTE%20-%20Hola%20Moreno%20Diesel,%20solicito%20auxilio%20vial%20inmediato%2024/7." target="_blank" rel="noopener"
+                           class="w-full sm:w-auto btn-amber px-7 py-4 rounded-xl font-oswald text-lg font-bold uppercase tracking-wider transition flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-truck-pickup text-xl"></i>
+                            <span>Auxilio Inmediato 24/7</span>
+                        </a>
+                        <a href="#historia-galeria"
+                           class="w-full sm:w-auto px-7 py-4 rounded-xl bg-carbonDark border-2 border-steelMetal/60 hover:border-amberDiesel text-chromeWhite hover:text-amberDiesel font-oswald text-lg font-bold uppercase tracking-wider transition flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-images text-xl"></i>
+                            <span>Fotos, Reseñas e Historia</span>
+                        </a>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-sm font-barlow uppercase tracking-wider text-steelMetal">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-clock text-amberDiesel"></i> 24 Horas / 365 Días</span>
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-amberDiesel"></i> Todo el Estado de México</span>
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-file-invoice text-amberDiesel"></i> Facturación CFDI</span>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Logotipo 7785.png + Placa Metálica de Víctor Moreno Franco -->
+                <div class="lg:col-span-5">
+                    <div class="metal-card rounded-2xl overflow-hidden amber-border-glow">
+                        <span class="metal-bolt top-3 left-3"></span>
+                        <span class="metal-bolt top-3 right-3"></span>
+                        <span class="metal-bolt bottom-3 left-3"></span>
+                        <span class="metal-bolt bottom-3 right-3"></span>
+                        <div class="hazard-stripe h-2 w-full"></div>
+
+                        <div class="p-6 sm:p-7">
+                            <!-- Logo 7785.png protagonista -->
+                            <div class="flex justify-center mb-5">
+                                <img src="7785.png"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/240x240/0F1113/F5B400?text=MORENO+DIESEL';"
+                                     alt="Logotipo Oficial Moreno Diesel Servicios Especializados"
+                                     class="w-44 h-44 sm:w-52 sm:h-52 object-contain rounded-2xl border border-amberDiesel/40 bg-deepBlack p-2 shadow-2xl">
+                            </div>
+
+                            <!-- Placa Fundador / Líder -->
+                            <div class="bg-deepBlack/90 border border-amberDiesel/45 rounded-xl p-4 mb-5 text-center">
+                                <span class="inline-block px-3 py-0.5 rounded bg-amberDiesel/15 border border-amberDiesel/40 text-amberDiesel font-barlow text-xs font-bold uppercase tracking-widest mb-1.5">
+                                    Fundador • Técnico Especialista
+                                </span>
+                                <h2 class="font-oswald text-2xl sm:text-3xl font-bold uppercase text-chromeWhite leading-tight">
+                 
